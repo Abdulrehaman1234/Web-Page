@@ -1,0 +1,93 @@
+from flask import Flask, render_template_string, request
+
+app = Flask(__name__)
+
+# HTML Templates inside Python (for simplicity)
+home_html = """
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f9; color: #333; }
+        header { background: #333; color: white; text-align: center; padding: 1em 0; }
+        section { padding: 20px; max-width: 800px; margin: auto; }
+        h1 { color: #333; }
+        form { display: flex; flex-direction: column; }
+        input, textarea { margin: 10px 0; padding: 10px; font-size: 1em; border-radius: 5px; border: 1px solid #ccc; }
+        input[type=submit] { background: #333; color: white; border: none; cursor: pointer; }
+        input[type=submit]:hover { background: #555; }
+        footer { background: #333; color: white; text-align: center; padding: 1em; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Portfolio</h1>
+    </header>
+
+    <section>
+        <h2>About Me</h2>
+        <p>Hello! I'm <strong>Your Name</strong>, a passionate developer interested in web development, Python, and Flask. 
+        This is my simple portfolio site built using Flask.</p>
+    </section>
+
+    <section>
+        <h2>Projects</h2>
+        <ul>
+            <li>✔ Project 1 - Personal Blog Website</li>
+            <li>✔ Project 2 - Task Manager App</li>
+            <li>✔ Project 3 - Weather Dashboard</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Contact Me</h2>
+        <form action="/contact" method="post">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+            <input type="submit" value="Send Message">
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Your Name. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
+"""
+
+thank_you_html = """
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thank You</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f9; padding-top: 100px; }
+        h2 { color: #333; }
+        a { text-decoration: none; color: #333; border: 1px solid #333; padding: 10px 15px; border-radius: 5px; }
+        a:hover { background: #333; color: white; }
+    </style>
+</head>
+<body>
+    <h2>Thank you, {{ name }}! Your message has been received.</h2>
+    <p>We’ll get back to you soon.</p>
+    <a href="/">Go Back to Home</a>
+</body>
+</html>
+"""
+
+@app.route("/")
+def home():
+    return render_template_string(home_html)
+
+@app.route("/contact", methods=["POST"])
+def contact():
+    name = request.form.get("name")
+    email = request.form.get("email")
+    message = request.form.get("message")
+    print(f"New message from {name} ({email}): {message}")  # for console log
+    return render_template_string(thank_you_html, name=name)
+
+if __name__ == "__main__":
+    app.run(debug=True)
